@@ -629,3 +629,23 @@ details[open]::details-content{block-size:auto}
 .voices.is-static .voices__cards{display:none}
 .voices.is-static .voices__caption strong{color:var(--ink)}
 .voices.is-static .voices__arrow{background:var(--ink);color:var(--on-dark);border-color:transparent}
+
+/* Belle v2: 6 tratamentos (3 menores na segunda linha) */
+.tile--t{grid-column:span 4}
+@media (max-width:767px){.tile--t{grid-column:span 1}.bento .tile--t:last-child{grid-column:span 2}}
+/* Belle v2: botão de som do vídeo da seção sem medo */
+.fear__photo{position:relative}
+.fear__sound{position:absolute;left:1rem;bottom:1rem;z-index:2;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:0;border-radius:999px;background:var(--ink);color:var(--on-dark);font:600 .875rem/1 var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(2,24,57,.25)}
+.fear__sound svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fear__sound svg path:first-child{fill:currentColor;stroke:none}
+.fear__sound .fear__sound-on{display:none}
+.fear__sound[aria-pressed="true"] .fear__sound-on{display:inline}
+.fear__sound[aria-pressed="true"] .fear__sound-off{display:none}
+.fear__sound:focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+/* Belle v2: diferenciais */
+.dra__perks{list-style:none;margin:1.5rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem}
+.dra__perks li{position:relative;padding-left:1.1rem;color:var(--ink-soft);line-height:1.4}
+.dra__perks li::before{content:"";position:absolute;left:0;top:.55em;width:.45rem;height:.45rem;border-radius:50%;background:var(--bordo)}
+@media (max-width:767px){.dra__perks{grid-template-columns:1fr}}
+/* Belle v2: frase-manifesto do rodapé */
+.foot__manifesto{margin:1.5rem 0 0;padding:0 var(--m);font:400 1.5rem/1.3 var(--serif);color:var(--peach);max-width:40rem}

@@ -172,11 +172,12 @@
 
   // ===== Painel de tratamento: lateral (desktop) / bottom sheet (celular) =====
   const TREAT = {
-    implantes: ['01', 'Implantes', 'Para repor um ou mais dentes com firmeza.', 'O implante repõe um ou mais dentes com uma raiz artificial fixada no osso. Na avaliação, a equipe analisa o seu caso e explica as etapas, o tempo e os cuidados.', []],
-    protocolo: ['02', 'Prótese Protocolo', 'Para quem perdeu todos os dentes de uma arcada.', 'A prótese é fixada sobre implantes e devolve a mastigação e a segurança para sorrir. O plano é apresentado antes de começar, com cada etapa explicada.', []],
-    facetas: ['03', 'Lentes e Facetas', 'Para ajustar cor, forma e alinhamento.', 'Lâminas finas que ajustam cor, forma e alinhamento dos dentes. O planejamento é feito junto com você antes de começar.', []],
-    ortodontia: ['04', 'Ortodontia', 'Para alinhar os dentes e a mordida.', 'Aparelhos para alinhar os dentes e corrigir a mordida, com acompanhamento em cada etapa.', []],
-    geral: ['05', 'Clínica Geral', 'Para prevenção, limpeza e restaurações.', 'Prevenção, limpeza, restaurações, clareamento e tratamento de canal. A base para manter a saúde da boca em dia.', []]
+    implantes: ['01', 'Implantes', 'Para repor um ou mais dentes perdidos.', 'O implante dentário devolve a segurança de mastigar, falar e sorrir como se fossem dentes naturais. Na Belle Odontologia, trabalhamos com implantes de marcas reconhecidas, para tratamentos mais rápidos, previsíveis e duráveis.', []],
+    protocolo: ['02', 'Prótese Protocolo', 'Dentes fixos para quem perdeu ou vai perder todos os dentes de uma arcada.', 'A prótese protocolo é indicada para pacientes que perderam todos os dentes ou têm indicação para extração total e buscam uma solução fixa e definitiva. Ela é parafusada diretamente sobre implantes dentários, substitui a dentadura tradicional com firmeza, deixa o céu da boca livre e devolve ao paciente a segurança para mastigar, sorrir e falar.', []],
+    facetas: ['03', 'Lentes e Facetas', 'Para ajustar cor, forma e alinhamento.', 'Na maioria dos casos, o procedimento é feito na mesma sessão, sem dor e sem desgaste dos dentes naturais. Trabalhamos com resinas de alto padrão.', []],
+    ortodontia: ['04', 'Ortodontia', 'Aparelhos para alinhar os dentes e a mordida.', 'Aparelhos fixos metálicos e estéticos, com pacotes personalizados para cada paciente, contemplando todo o processo do tratamento, dos exames até a finalização do caso.', []],
+    alinhadores: ['05', 'Alinhadores Invisíveis', 'Alinhamento com discrição e planejamento digital.', 'Os alinhadores invisíveis são indicados para quem deseja corrigir o alinhamento dos dentes e problemas de mordida com total discrição, conforto e sem o uso de fios ou bráquetes metálicos. O planejamento é digital, para mais previsibilidade no tratamento.', []],
+    geral: ['06', 'Clínica Geral', 'Para prevenção, limpeza e restaurações.', 'Prevenção, limpeza, restaurações, extrações e tratamento de canal. A base para manter a saúde da boca em dia.', []]
   };
   const modal = document.getElementById('modal');
   const dIn = modal.querySelector('.drawer__in');
@@ -556,6 +557,16 @@
     if (e.isIntersecting) { if (!fVid.poster) fVid.poster = fVid.dataset.poster; if (!fVid.src) fVid.src = fVid.dataset.src; if (!reduce) fVid.play().catch(() => {}); }
     else fVid.pause();
   }), { rootMargin: '50% 0px' }).observe(fVid);
+  // botão Ouvir: o vídeo começa mudo (regra dos navegadores) e o som liga no toque
+  const fSound = fear.querySelector('.fear__sound');
+  if (fSound) fSound.addEventListener('click', () => {
+    if (!fVid.src) { fVid.poster = fVid.dataset.poster; fVid.src = fVid.dataset.src; }
+    const on = fVid.muted;
+    fVid.muted = !on;
+    if (on) { fVid.currentTime = 0; fVid.play().catch(() => {}); }
+    fSound.setAttribute('aria-pressed', String(on));
+    fSound.querySelector('span').textContent = on ? 'Silenciar' : 'Ouvir';
+  });
 
   // ===== Empilhamento: seção seguinte sobe por cima, a de baixo escurece e desfoca =====
   const stacks = [...document.querySelectorAll('.stack')];
