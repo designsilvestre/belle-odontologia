@@ -649,3 +649,5 @@ details[open]::details-content{block-size:auto}
 @media (max-width:767px){.dra__perks{grid-template-columns:1fr}}
 /* Belle v2: frase-manifesto do rodapé */
 .foot__manifesto{margin:1.5rem 0 0;padding:0 var(--m);font:400 1.5rem/1.3 var(--serif);color:var(--peach);max-width:40rem}
+/* Belle v2.1: no modo estático o JS não define --pw; no celular 24rem passava da tela */
+.voices.is-static .voices__portal{width:min(78vw,22rem,52vh * .75)}
