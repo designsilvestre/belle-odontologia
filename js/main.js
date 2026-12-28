@@ -403,7 +403,8 @@
   const VOICES = [
     ['William', 'Implante', 'depo-william', 'faces/01-william-lg'],
     ['A realização de um sonho', 'Novo sorriso', 'depo-sonho', 'portal/p-sonho'],
-    ['Silene e família', 'Atendimento', 'depo-silene', 'portal/p-silene']
+    ['Silene e família', 'Atendimento', 'depo-silene', 'portal/p-silene'],
+    ['Depoimento do nosso prefeito', 'Atendimento', 'depo-prefeito', 'portal/p-prefeito']
   ];
   const vPlay = voices.querySelector('.voices__play'); let vPic = vPlay.querySelector('picture');
   const vCap = voices.querySelector('.voices__caption'), vI = voices.querySelector('.voices__i');
