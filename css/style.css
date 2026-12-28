@@ -659,3 +659,9 @@ details[open]::details-content{block-size:auto}
   .foot__giant span{font-size:1.35em}
   .foot__giant span,.foot__giant em{display:block;margin-left:0}
 }
+
+/* Belle v2.3: diferenciais com nomes longos cabem na coluna no celular */
+@media (max-width:767px){
+  .facts dt.facts__word{white-space:normal;font-size:1.45rem;line-height:1.15;overflow-wrap:break-word}
+  .facts dd{font-size:.95rem}
+}

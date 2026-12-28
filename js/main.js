@@ -526,7 +526,7 @@
   giant.innerHTML = giant.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
   const gWords = [...giant.children];
   // marcação de caneta sob "se sentir seguro" (desenha antes da troca de passo)
-  const tail = gWords.slice(-3);
+  const tail = gWords.slice(-2);  // Belle: 2 palavras no sublinhado (3 passavam da tela no celular)
   const mark = document.createElement('span'); mark.className = 'fear__mark';
   tail[0].before(mark); tail.forEach((w, i) => { mark.append(w); if (i < tail.length - 1) mark.append(' '); });
   mark.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15 C 70 7, 170 5, 296 11"/><path pathLength="1" d="M26 22 C 110 16, 200 15, 280 19"/></svg>');
@@ -548,7 +548,7 @@
     // a palavra preenche antes de chegar à altura de leitura (72% da tela)
     const line = innerHeight * (pinned ? .72 : .8);
     for (const w of gWords) { const on = w.getBoundingClientRect().top < line; if (w._on !== on) { w._on = on; w.classList.toggle('on', on); } }
-    if (!pinned) drawMark(!!tail[2]._on);  // celular: desenha quando a última palavra acende (transição CSS)
+    if (!pinned) drawMark(!!tail[tail.length - 1]._on);  // celular: desenha quando a última palavra acende (transição CSS)
   }
   if (reduce) { gWords.forEach(w => w.classList.add('on')); drawMark(true); }
   // vídeo ilustrativo: carrega perto da tela, toca só quando visível
